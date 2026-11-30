@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ConnectCard, ErrorCard, PendingBanner, Tx, useQorexAccount } from "../components.js";
-import { pqcKeyRegistered } from "../lib/chain.js";
+import { balanceUqor, formatQor, pqcKeyRegistered } from "../lib/chain.js";
 import { api, short, when, type LinkResult, type LinkTokenInfo } from "../lib/api.js";
 import { sendMemoTx } from "../lib/qorex.js";
 
@@ -10,6 +10,7 @@ export function Link() {
   const [loadError, setLoadError] = useState<string>();
   const q = useQorexAccount();
   const [pqc, setPqc] = useState<boolean>();
+  const [balance, setBalance] = useState<bigint>();
   const [busy, setBusy] = useState<string>();
   const [result, setResult] = useState<LinkResult>();
   const [error, setError] = useState<string>();
@@ -20,7 +21,10 @@ export function Link() {
   }, [token]);
 
   useEffect(() => {
-    if (q.address) void pqcKeyRegistered(q.address).then(setPqc);
+    if (q.address) {
+      void pqcKeyRegistered(q.address).then(setPqc);
+      void balanceUqor(q.address).then(setBalance);
+    }
   }, [q.address]);
 
   async function link() {
@@ -113,6 +117,19 @@ export function Link() {
                 </dd>
                 <dt>ML-DSA-87</dt>
                 <dd>{pqc === undefined ? "…" : pqc ? "registered" : "not registered yet: QoreX registers it in the same approval"}</dd>
+                <dt>Testnet balance</dt>
+                <dd>
+                  {balance === undefined ? "…" : formatQor(balance)}
+                  {balance === 0n && (
+                    <span className="small" style={{ color: "var(--stop)", display: "block" }}>
+                      You need some test QOR for the fee. Get it free from the{" "}
+                      <a href="https://dashboard.qorechain.io/faucet" target="_blank" rel="noreferrer">
+                        QoreChain faucet
+                      </a>
+                      , then reload this page.
+                    </span>
+                  )}
+                </dd>
                 <dt>Link expires</dt>
                 <dd>{when(info.expiresAtMs)}</dd>
               </dl>
