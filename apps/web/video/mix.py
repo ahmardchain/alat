@@ -44,7 +44,7 @@ def cmd_mix(audio: Path, out_dir: Path, out_mp4: Path) -> None:
         delay = int(l["start"] * 1000)
         parts.append(f"[{n}:a]adelay={delay}|{delay},aformat=channel_layouts=stereo[a{n}]")
     mix = "".join(f"[a{n}]" for n in range(1, len(lines) + 1))
-    graph = ";".join(parts) + f";{mix}amix=inputs={len(lines)}:normalize=0,volume=1.0[aout]"
+    graph = ";".join(parts) + f";{mix}amix=inputs={len(lines)}:normalize=0,loudnorm=I=-16:TP=-1.5:LRA=11,aresample=44100[aout]"
     subprocess.run(
         [FF, "-y", "-hide_banner", "-loglevel", "error", *inputs, "-filter_complex", graph,
          "-map", "0:v", "-map", "[aout]", "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-pix_fmt", "yuv420p",

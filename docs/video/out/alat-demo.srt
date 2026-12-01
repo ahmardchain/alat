@@ -1,0 +1,39 @@
+1
+00:00:01,877 --> 00:00:07,477
+A hacked account can copy your words. It can't copy your key. This is Alat.
+
+2
+00:00:09,392 --> 00:00:20,912
+When a Telegram account gets hacked, the hacker messages every friend: I'm stuck, please send money. It works, because the hacker has the name, the photo, and the whole chat history.
+
+3
+00:00:21,373 --> 00:00:31,853
+Alat gives friends a way to check. Forward the message to the Alat bot, and only the real owner's QoreChain key can answer. Green, send. Red, don't.
+
+4
+00:00:33,938 --> 00:00:44,098
+Here it is, live on the QoreChain testnet. A hacker sends a money request from the demo account. Alat answers: waiting for the owner. Do not send money.
+
+5
+00:00:44,556 --> 00:00:51,276
+The hacker tries to confirm it with their own QoreChain key. Alat refuses it: it was signed by a different key.
+
+6
+00:00:51,731 --> 00:00:59,651
+Now the real owner answers, from their key: no, that's not me. The check turns red. Don't send money.
+
+7
+00:01:00,108 --> 00:01:14,428
+When the request is real, the owner says yes, and it turns green. Every answer is a real transaction, signed with two keys: secp256k1, and the post-quantum ML-DSA-87.
+
+8
+00:01:22,299 --> 00:01:35,259
+Owners link once, with the QoreX wallet. This is a real link from the QoreX extension. The chain verified both signatures, and the registry stores a salted hash of the Telegram ID, never the ID itself.
+
+9
+00:01:37,016 --> 00:01:49,576
+A hacker can't move the account to their own key, either. The contract makes any change wait seven days, in public, and the real key can cancel it. Every refusal has a test, and these numbers are live.
+
+10
+00:01:51,088 --> 00:01:56,848
+Try it in your browser, or in Telegram. Alat. Ask the key, not the chat.
