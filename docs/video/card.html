@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Instrument+Sans:wght@400;600&display=swap" rel="stylesheet" />
+<style>
+  :root { --ink:#16181d; --paper:#f5f2ea; --line:#d9d4c7; --muted:#6b6a64; }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 720px; overflow: hidden; }
+  body { background: var(--paper); background-image: radial-gradient(var(--line) 1.2px, transparent 1.4px); background-size: 24px 24px;
+    font-family: "Instrument Sans", sans-serif; color: var(--ink); display: flex; flex-direction: column; justify-content: center; padding: 0 110px; }
+  .brand { display: flex; align-items: center; gap: 14px; font-weight: 600; font-size: 40px; letter-spacing: -0.02em; margin-bottom: 44px; }
+  h1 { font-size: 66px; line-height: 1.06; letter-spacing: -0.03em; font-weight: 600; }
+  .sub { font-size: 26px; color: var(--muted); margin-top: 26px; max-width: 900px; line-height: 1.35; }
+  .links { margin-top: 40px; display: flex; gap: 28px; font-family: "IBM Plex Mono", monospace; font-size: 22px; }
+  .links span { border: 1px solid var(--ink); border-radius: 12px; padding: 12px 18px; }
+  .foot { position: absolute; bottom: 120px; left: 110px; font-family: "IBM Plex Mono", monospace; font-size: 17px; color: var(--muted); }
+  .fade { animation: in .9s ease both; } .fade2 { animation: in .9s ease .5s both; } .fade3 { animation: in .9s ease 1s both; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  .hidden { display: none; }
+</style>
+</head>
+<body>
+  <div class="brand fade">
+    <svg width="46" height="46" viewBox="0 0 32 32"><path d="M9 4h14a6 6 0 0 1 6 6v8a6 6 0 0 1-6 6H14v4h-3v-2H8v-2h3v-2h-2a6 6 0 0 1-6-6v-6a6 6 0 0 1 6-6z" fill="none" stroke="#16181d" stroke-width="2.4" stroke-linejoin="round"/></svg>
+    alat
+  </div>
+  <h1 class="fade2">A hacked account can copy your words.<br />It can&rsquo;t copy your key.</h1>
+  <p class="sub fade3" id="sub">Friends check a money request with the sender&rsquo;s QoreChain key, not their chat account.</p>
+  <div class="links fade3 hidden" id="links"><span>alat-silk.vercel.app</span><span>@alatAppbot</span></div>
+  <p class="foot fade3">Build Before Q-Day &middot; QoreChain Developer Fest &middot; Quantum Pass</p>
+  <script>
+    // card.html?end shows the closing version.
+    if (location.search.includes("end")) {
+      document.getElementById("sub").textContent = "Ask the key, not the chat.";
+      document.getElementById("links").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>

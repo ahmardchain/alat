@@ -1,0 +1,15 @@
+{
+  "_": "Voice-over for the Alat demo video. One entry per line; the director script waits for each line before moving on, so picture and voice stay in sync. Captions use the same text.",
+  "lines": [
+    { "id": "l01", "scene": "title", "text": "A hacked account can copy your words. It can't copy your key. This is Alat." },
+    { "id": "l02", "scene": "problem", "text": "When a Telegram account gets hacked, the hacker messages every friend: I'm stuck, please send money. It works, because the hacker has the name, the photo, and the whole chat history." },
+    { "id": "l03", "scene": "how", "text": "Alat gives friends a way to check. Forward the message to the Alat bot, and only the real owner's QoreChain key can answer. Green, send. Red, don't." },
+    { "id": "l04", "scene": "demo-start", "text": "Here it is, live on the QoreChain testnet. A hacker sends a money request from the demo account. Alat answers: waiting for the owner. Do not send money." },
+    { "id": "l05", "scene": "demo-forge", "text": "The hacker tries to confirm it with their own QoreChain key. Alat refuses it: it was signed by a different key." },
+    { "id": "l06", "scene": "demo-no", "text": "Now the real owner answers, from their key: no, that's not me. The check turns red. Don't send money." },
+    { "id": "l07", "scene": "demo-yes", "text": "When the request is real, the owner says yes, and it turns green. Every answer is a real transaction, signed with two keys: secp256k1, and the post-quantum ML-DSA-87." },
+    { "id": "l08", "scene": "qorex", "text": "Owners link once, with the QoreX wallet. This is a real link from the QoreX extension. The chain verified both signatures, and the registry stores a salted hash of the Telegram ID, never the ID itself." },
+    { "id": "l09", "scene": "proof", "text": "A hacker can't move the account to their own key, either. The contract makes any change wait seven days, in public, and the real key can cancel it. Every refusal has a test, and these numbers are live." },
+    { "id": "l10", "scene": "close", "text": "Try it in your browser, or in Telegram. Alat. Ask the key, not the chat." }
+  ]
+}
